@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eine Stadt wächst – Exponentialfunktionen entdecken</title>
+<style>
+:root{font-family:system-ui,-apple-system,sans-serif;color:#173042;background:#edf3f7;line-height:1.55}
+*{box-sizing:border-box}body{margin:0}main{max-width:900px;margin:auto;padding:24px 16px 70px}
+header{padding:12px 0 20px}h1{font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.2;margin:8px 0}
+h2{font-size:1.3rem;margin:0 0 12px}.tag{color:#17665e;font-weight:700;font-size:.9rem}
+.card{background:white;border:1px solid #d5e0e8;border-radius:18px;padding:24px;margin:18px 0;box-shadow:0 5px 18px #15304408}
+.muted{color:#526575;font-size:.93rem}.notice{background:#e8f4f1;border-left:4px solid #187567;padding:14px;border-radius:8px}
+label{display:block;font-weight:600;margin:12px 0 5px}input,select,textarea,button{font:inherit}
+input[type=range]{width:100%;accent-color:#187567;min-height:44px}
+input[type=number],select,textarea{width:100%;border:1px solid #8397a6;border-radius:8px;padding:10px;background:white;color:#173042}
+textarea{min-height:100px;resize:vertical}button{border:0;border-radius:9px;padding:11px 16px;background:#176e63;color:white;cursor:pointer;margin:8px 6px 2px 0;min-height:44px}
+button.secondary{background:#e7edf3;color:#173042}button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #cc7a00;outline-offset:3px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.stat{background:#f1f5f8;padding:14px;border-radius:12px}.stat strong{font-size:1.5rem;display:block}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}.feedback{margin-top:12px;padding:12px;border-radius:8px;background:#eef3f8}
+.feedback:empty{display:none}.good{background:#e7f5eb}.retry{background:#fff3dd}
+details{margin-top:14px}summary{cursor:pointer;color:#17665e;padding:5px 0;font-weight:600}
+svg{display:block;width:100%;height:auto;margin-top:12px;background:#f7f9fb;border-radius:10px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:7px;border-bottom:1px solid #dce5eb}
+.scroll{overflow-x:auto}.formula{text-align:center;background:#f1f5f8;padding:15px;border-radius:10px;font-size:1.4rem}
+[hidden]{display:none!important}footer{font-size:.85rem;color:#526575;margin-top:24px}
+@media(max-width:560px){.grid,.fields{grid-template-columns:1fr}.card{padding:18px}.stat strong{font-size:1.3rem}}
+@media print{body{background:white}button,input[type=range]{display:none}.card{box-shadow:none;break-inside:avoid}main{padding:0}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="tag">MATHEMATIK · KLASSE 10</span>
+<h1>Eine Stadt wächst</h1>
+<p>Erkunde eine Situation, entwickle ein mathematisches Modell und übersetze ein Ergebnis zurück in den Alltag.</p></header>
+
+<section class="card" aria-labelledby="explore">
+<h2 id="explore">1 · Was verändert sich?</h2>
+<p>Die erfundene Stadt Lindenau hat zu Beginn <b>2.000 Einwohnerinnen und Einwohner</b>. Für eine Planung wird angenommen: Die Einwohnerzahl wächst jährlich um <b>5 % gegenüber dem jeweiligen Vorjahr</b>.</p>
+<p class="notice">Vermute zuerst: Kommen jedes Jahr gleich viele Menschen hinzu? Notiere deine Vermutung. Bewege anschließend den Regler und überprüfe sie.</p>
+<label for="prediction">Meine Vermutung mit Begründung</label>
+<textarea id="prediction" placeholder="Ich vermute, dass …, weil …"></textarea>
+<label for="year">Zeitpunkt: <output id="yearLabel" for="year">0 Jahre nach Beginn</output></label>
+<input id="year" type="range" min="0" max="8" value="0" step="1">
+<div class="grid" aria-live="polite" aria-atomic="true">
+<div class="stat">Zeit seit Beginn<strong id="timeValue">0 Jahre</strong></div>
+<div class="stat">Einwohnerzahl im Modell<strong id="populationValue">2.000</strong></div>
+<div class="stat">Zuwachs zum Vorjahr<strong id="increaseValue">–</strong></div>
+</div>
+<svg viewBox="0 0 620 280" role="img" aria-labelledby="graphTitle graphDescription">
+<title id="graphTitle">Einwohnerzahl im Modell nach Jahren</title>
+<desc id="graphDescription">Säulendiagramm von Jahr 0 bis zum ausgewählten Jahr. Die gleichen Daten stehen in der aufklappbaren Tabelle.</desc>
+<g id="bars"></g></svg>
+<details><summary>Wertetabelle anzeigen</summary><div class="scroll"><table><thead><tr><th scope="col">Jahre</th><th scope="col">Einwohnerzahl</th><th scope="col">Zuwachs zum Vorjahr</th></tr></thead><tbody id="values"></tbody></table></div></details>
+<p class="muted">Angezeigt werden auf ganze Personen gerundete Modellwerte. Berechnet wird mit ungerundeten Werten. Die senkrechte Achse beginnt bei null und bleibt gleich skaliert.</p>
+<label for="observation">Was zeigt dir der Vergleich der jährlichen Zuwächse?</label>
+<textarea id="observation" placeholder="Vergleiche z. B. das erste und das zweite Jahr."></textarea>
+<details><summary>Denkanstoß</summary><p>5 % beziehen sich jedes Jahr auf eine andere Einwohnerzahl. Wie viele sind 5 % von 2.000? Wie viele sind 5 % von 2.100?</p></details>
+</section>
+
+<section class="card" aria-labelledby="model">
+<h2 id="model">2 · Von der Situation zum Modell</h2>
+<p>Gesucht ist eine Funktion <b>N(t) = a · q<sup>t</sup></b>. Dabei ist t die Anzahl der Jahre seit Beginn. Bestimme a und q aus der Situation.</p>
+<div class="fields"><div><label for="initial">Anfangswert a</label><input id="initial" type="number" min="0" step="any" inputmode="decimal"></div>
+<div><label for="factor">Wachstumsfaktor q</label><input id="factor" type="text" inputmode="decimal" placeholder="Dezimalzahl"></div></div>
+<label for="reason">Warum passen deine Werte zur Situation?</label><textarea id="reason" placeholder="Der Anfangswert bedeutet … Der Faktor bedeutet …"></textarea>
+<button id="checkModel" type="button">Werte überprüfen</button>
+<div id="modelFeedback" class="feedback" role="status" aria-live="polite"></div>
+<details><summary>Hilfe zum Wachstumsfaktor</summary><p>Nach einem Jahr sind noch 100 % der bisherigen Einwohnerzahl da; 5 % kommen hinzu. Welcher Dezimalzahl entsprechen insgesamt 105 %?</p></details>
+<div id="modelSolution" hidden><p class="formula">N(t) = 2.000 · 1,05<sup>t</sup></p>
+<p>Bei t = 0 sind es 2.000 Personen. Jeder weitere Jahresschritt multipliziert die Einwohnerzahl mit 1,05. Dadurch wächst die Einwohnerzahl jedes Jahr um 5 %.</p>
+<p class="muted">Die automatische Prüfung kontrolliert nur deine beiden Zahlen. Vergleiche deine eigene Begründung mit dieser Erklärung.</p></div>
+</section>
+
+<section class="card" aria-labelledby="interpret">
+<h2 id="interpret">3 · Vom Ergebnis zurück zur Situation</h2>
+<p>Für die Stadt wurde mit dem Modell bereits gerechnet:</p>
+<p class="formula">N(6) ≈ 2.680</p>
+<label for="interpretation">Was bedeutet dieses Ergebnis für Lindenau?</label>
+<textarea id="interpretation" placeholder="Formuliere einen vollständigen Satz mit Zeitbezug und Einheit."></textarea>
+<button id="showInterpretation" type="button">Mit einer Beispielantwort vergleichen</button>
+<div id="interpretationSolution" class="feedback" hidden><b>Beispielantwort:</b> Nach dem Modell leben sechs Jahre nach Beginn ungefähr 2.680 Menschen in Lindenau.
+<p>Prüfe deinen Satz: Sind <b>sechs Jahre seit Beginn</b>, die <b>Einwohnerzahl</b> und der <b>ungefähre Modellwert</b> enthalten?</p>
+<p>2.680 ist die gesamte Einwohnerzahl zu diesem Zeitpunkt. Es ist nicht die Zahl der neu hinzugekommenen Personen.</p></div>
+<details><summary>Weiterdenken: Ist das eine sichere Vorhersage?</summary><p>Das Modell setzt jedes Jahr dieselbe prozentuale Wachstumsrate voraus. In Wirklichkeit können z. B. Zu- und Wegzüge anders ausfallen. Welche weiteren Grenzen fallen dir ein?</p></details>
+</section>
+<section class="card"><h2>Deine Bearbeitung mitnehmen</h2><p>Du kannst deine Eingaben als Textdatei auf deinem Gerät speichern. Gib keine Namen oder anderen persönlichen Daten ein.</p>
+<button id="download" type="button">Meine Antworten herunterladen</button>
+<p class="muted">Die Anwendung überträgt deine Antworten nicht an die Lehrkraft und speichert sie nicht dauerhaft im Browser. Beim Neuladen können deine Eingaben verloren gehen.</p></section>
+<footer>Paul Rademacher · Unterrichtsbeispiel Exponentialfunktionen<br>Die Antworten und Rückmeldungen dienen dem Üben. Für eine Prä-Post-Erhebung werden gesonderte Aufgaben ohne diese Hilfen benötigt.</footer>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const number = new Intl.NumberFormat('de-DE',{maximumFractionDigits:0});
+const value = t => 2000 * Math.pow(1.05,t);
+const svgNS = 'http://www.w3.org/2000/svg';
+function svgElement(name,attrs,text){
+  const el=document.createElementNS(svgNS,name);
+  for(const [key,val] of Object.entries(attrs)) el.setAttribute(key,val);
+  if(text!==undefined) el.textContent=text;
+  $('bars').appendChild(el);
+}
+function render(){
+  const t=Number($('year').value);
+  $('yearLabel').textContent=t+' Jahre nach Beginn';
+  $('timeValue').textContent=t===1?'1 Jahr':t+' Jahre';
+  $('populationValue').textContent=number.format(value(t));
+  $('increaseValue').textContent=t===0?'–':'+'+number.format(value(t)-value(t-1));
+  $('bars').replaceChildren(); $('values').replaceChildren();
+  const left=65,bottom=235,scale=190/3200;
+  for(let n=0;n<=3000;n+=1000){
+    const y=bottom-n*scale;
+    svgElement('line',{x1:left,y1:y,x2:605,y2:y,stroke:'#d6e0e8'});
+    svgElement('text',{x:55,y:y+4,'text-anchor':'end','font-size':12,fill:'#405667'},number.format(n));
+  }
+  svgElement('text',{x:65,y:20,'font-size':12,fill:'#405667'},'Einwohnerzahl im Modell');
+  for(let i=0;i<=t;i++){
+    const height=value(i)*scale,x=82+i*57;
+    svgElement('rect',{x,y:bottom-height,width:34,height,rx:3,fill:i===t?'#176e63':'#9bc7be'});
+    svgElement('text',{x:x+17,y:255,'text-anchor':'middle','font-size':12,fill:'#173042'},i);
+    const row=document.createElement('tr');
+    for(const text of [i,number.format(value(i)),i===0?'–':'+'+number.format(value(i)-value(i-1))]){
+      const cell=document.createElement('td');cell.textContent=text;row.appendChild(cell);
+    }
+    $('values').appendChild(row);
+  }
+  svgElement('text',{x:605,y:275,'text-anchor':'end','font-size':12,fill:'#405667'},'Jahre seit Beginn');
+}
+$('year').addEventListener('input',render);
+$('checkModel').addEventListener('click',()=>{
+  const initial=$('initial').value.trim(),factor=$('factor').value.trim();
+  const a=Number(initial),q=Number(factor.replace(',','.'));
+  const feedback=$('modelFeedback');
+  const goodA=initial!==''&&Number.isFinite(a)&&Math.abs(a-2000)<0.00001;
+  const goodQ=factor!==''&&Number.isFinite(q)&&Math.abs(q-1.05)<0.00001;
+  feedback.className='feedback '+(goodA&&goodQ?'good':'retry');
+  if(!initial||!factor){feedback.textContent='Trage zuerst beide Werte ein.';return;}
+  if(goodA&&goodQ){feedback.textContent='Beide Werte passen. Vergleiche nun auch deine Begründung mit der Erklärung.';$('modelSolution').hidden=false;}
+  else{feedback.textContent=(goodA?'Der Anfangswert passt. ':'Prüfe: Wie viele Menschen leben zu Beginn in Lindenau? ')+(goodQ?'Der Faktor passt.':'Prüfe: Mit welchem Faktor entsprechen 100 % plus 5 % dem nächsten Jahreswert?');}
+});
+$('showInterpretation').addEventListener('click',()=>{
+  $('interpretationSolution').hidden=false;
+});
+$('download').addEventListener('click',()=>{
+  const text=['Eine Stadt wächst – meine Bearbeitung',
+    'Vermutung: '+$('prediction').value,'Beobachtung: '+$('observation').value,
+    'Anfangswert a: '+$('initial').value,'Wachstumsfaktor q: '+$('factor').value,
+    'Begründung: '+$('reason').value,'Interpretation: '+$('interpretation').value].join('\n\n');
+  const url=URL.createObjectURL(new Blob(['\ufeff'+text],{type:'text/plain;charset=utf-8'}));
+  const link=document.createElement('a');link.href=url;link.download='Meine_Bearbeitung.txt';
+  document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+});
+render();
+</script>
+</body>
+</html>

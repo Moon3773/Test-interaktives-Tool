@@ -25,6 +25,14 @@ svg{display:block;width:100%;height:auto;margin-top:12px;background:#f7f9fb;bord
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:7px;border-bottom:1px solid #dce5eb}
 .scroll{overflow-x:auto}.formula{text-align:center;background:#f1f5f8;padding:15px;border-radius:10px;font-size:1.4rem}
 [hidden]{display:none!important}footer{font-size:.85rem;color:#526575;margin-top:24px}
+.labnav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.labnav a{color:#17665e;background:#e8f4f1;border-radius:8px;padding:8px 12px;text-decoration:none}
+.labnav a:focus-visible{outline:3px solid #cc7a00}.lab{scroll-margin-top:16px}.test-label{font-size:.85rem;color:#526575}
+.zones{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.zone{border:2px dashed #91aaa6;border-radius:12px;padding:12px;min-height:145px;background:#f7fbfa}.zone.over{background:#d6eee7;border-color:#176e63}
+.pool{border:1px solid #d5e0e8;border-radius:12px;padding:12px;min-height:70px;margin:12px 0}.tile{display:inline-block;background:#e8edf7;color:#173042;border:2px solid transparent;touch-action:none;user-select:none;-webkit-user-select:none;max-width:100%;text-align:left}
+.tile[aria-pressed=true]{border-color:#176e63;background:#d9efe8}.ghost{position:fixed;z-index:1000;pointer-events:none;opacity:.9;max-width:260px;box-shadow:0 6px 20px #0003;margin:0}
+.drawtools{display:flex;flex-wrap:wrap;gap:8px;align-items:end}.drawtools label{margin:0}.drawtools select{width:auto}.drawboard{display:block;width:100%;height:280px;background:white;border:2px solid #91aaa6;border-radius:10px;touch-action:none;cursor:crosshair;margin-top:14px}
+.option{display:flex;gap:10px;align-items:flex-start;font-weight:400;background:#f1f5f8;padding:12px;border-radius:9px}.option input{width:21px;height:21px;flex-shrink:0;margin-top:2px;accent-color:#176e63}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:600;margin-bottom:8px}.orderlist{list-style:none;padding:0;counter-reset:steps}.orderlist li{display:flex;gap:10px;align-items:center;margin:8px 0;background:#f1f5f8;padding:10px;border-radius:10px;counter-increment:steps}.orderlist li::before{content:counter(steps) '.';font-weight:bold}.orderlist span{flex:1}.orderlist button{margin:0;padding:8px 12px}.movable{touch-action:none;cursor:grab}.movable:focus{stroke:#cc7a00;stroke-width:4}.testcheck{padding:10px;background:#e8f4f1;border-radius:9px}.testcheck label{font-weight:400}
 @media(max-width:560px){.grid,.fields{grid-template-columns:1fr}.card{padding:18px}.stat strong{font-size:1.3rem}}
 @media print{body{background:white}button,input[type=range]{display:none}.card{box-shadow:none;break-inside:avoid}main{padding:0}}
 </style>
@@ -34,6 +42,7 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,t
 <header><span class="tag">MATHEMATIK · KLASSE 10</span>
 <h1>Eine Stadt wächst</h1>
 <p>Erkunde eine Situation, entwickle ein mathematisches Modell und übersetze ein Ergebnis zurück in den Alltag.</p></header>
+<nav class="labnav" aria-label="Bereiche"><a href="#explore">Unterrichtsbeispiel</a><a href="#interactionLab">Interaktionen testen</a><a href="#testChecklist">Testcheckliste</a></nav>
 
 <section class="card" aria-labelledby="explore">
 <h2 id="explore">1 · Was verändert sich?</h2>
@@ -43,6 +52,7 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,t
 <textarea id="prediction" placeholder="Ich vermute, dass …, weil …"></textarea>
 <label for="year">Zeitpunkt: <output id="yearLabel" for="year">0 Jahre nach Beginn</output></label>
 <input id="year" type="range" min="0" max="8" value="0" step="1">
+<button id="animate" class="secondary" type="button" aria-pressed="false">Zeitablauf starten</button>
 <div class="grid" aria-live="polite" aria-atomic="true">
 <div class="stat">Zeit seit Beginn<strong id="timeValue">0 Jahre</strong></div>
 <div class="stat">Einwohnerzahl im Modell<strong id="populationValue">2.000</strong></div>
@@ -88,7 +98,47 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,t
 <section class="card"><h2>Deine Bearbeitung mitnehmen</h2><p>Du kannst deine Eingaben als Textdatei auf deinem Gerät speichern. Gib keine Namen oder anderen persönlichen Daten ein.</p>
 <button id="download" type="button">Meine Antworten herunterladen</button>
 <p class="muted">Die Anwendung überträgt deine Antworten nicht an die Lehrkraft und speichert sie nicht dauerhaft im Browser. Beim Neuladen können deine Eingaben verloren gehen.</p></section>
-<footer>Paul Rademacher · Unterrichtsbeispiel Exponentialfunktionen<br>Die Antworten und Rückmeldungen dienen dem Üben. Für eine Prä-Post-Erhebung werden gesonderte Aufgaben ohne diese Hilfen benötigt.</footer>
+<section class="card lab" id="interactionLab"><span class="tag">ZUSÄTZLICHER GERÄTETEST</span><h2>Verschiedene Interaktionen ausprobieren</h2><p>Diese Beispiele dienen dem Ausprobieren der Bedienung. Teste mit Finger, falls vorhanden mit Stift und gegebenenfalls mit Maus oder Tastatur. Alle folgenden Eingaben bleiben bis zum Neuladen auf dieser Seite; Downloads erfolgen nur auf Knopfdruck.</p>
+<nav class="labnav" aria-label="Interaktionstests"><a href="#assignTest">Zuordnen</a><a href="#drawTest">Zeichnen</a><a href="#pointTest">Punkt bewegen</a><a href="#choiceTest">Auswählen</a><a href="#orderTest">Sortieren</a><a href="#gapTest">Lückentext</a></nav></section>
+
+<section class="card lab" id="assignTest"><h2>A · Zuordnen durch Ziehen oder Antippen</h2><p>Ordne die Karten zu. Du kannst sie <b>mit Finger oder Maus ziehen</b>. Alternativ: Karte antippen, dann auf „Hier zuordnen“ tippen. Mit Tastatur: Tab und Eingabetaste.</p>
+<div class="pool" id="tilePool"><b>Kartenablage</b><div id="cards">
+<button type="button" class="tile" data-kind="linear" aria-pressed="false">Jedes Jahr kommen 100 Personen hinzu.</button>
+<button type="button" class="tile" data-kind="exponential" aria-pressed="false">Jedes Jahr wächst die Zahl um 5 %.</button>
+<button type="button" class="tile" data-kind="linear" aria-pressed="false">N(t) = 2.000 + 100 · t</button>
+<button type="button" class="tile" data-kind="exponential" aria-pressed="false">N(t) = 2.000 · 1,05ᵗ</button>
+</div></div>
+<div class="zones"><div class="zone" data-zone="linear"><b>Lineares Wachstum</b><br><button class="secondary target" type="button">Hier zuordnen</button></div><div class="zone" data-zone="exponential"><b>Exponentielles Wachstum</b><br><button class="secondary target" type="button">Hier zuordnen</button></div></div>
+<button id="checkAssignment" type="button">Zuordnung prüfen</button><button id="resetAssignment" type="button" class="secondary">Karten zurücklegen</button><div id="assignmentFeedback" class="feedback" role="status" aria-live="polite"></div></section>
+
+<section class="card lab" id="drawTest"><h2>B · Freihand zeichnen und markieren</h2><p>Skizziere einen wachsenden Graphen oder schreibe eine kurze Rechnung. Innerhalb des Feldes zeichnest du; außerhalb kannst du die Seite wie gewohnt verschieben.</p>
+<div class="drawtools"><div><label for="penColor">Stiftfarbe</label><select id="penColor"><option value="#176e63">Grün</option><option value="#1955aa">Blau</option><option value="#bd3443">Rot</option></select></div><div><label for="penWidth">Strichbreite</label><select id="penWidth"><option value="2">Dünn</option><option value="5" selected>Mittel</option><option value="10">Dick</option></select></div><button id="undoDrawing" class="secondary" type="button">Letzten Strich zurück</button><button id="clearDrawing" class="secondary" type="button">Alles löschen</button></div>
+<canvas id="drawing" class="drawboard" aria-label="Zeichenfeld für Finger, Maus oder Stift. Alternativ kann die Skizze im Textfeld beschrieben werden."></canvas>
+<label for="drawingDescription">Alternative oder Ergänzung: Beschreibe deine Skizze</label><textarea id="drawingDescription" placeholder="Mein Graph beginnt bei … und …"></textarea>
+<button id="saveDrawing" type="button">Zeichnung als PNG herunterladen</button><div id="drawingStatus" class="feedback" role="status">Noch kein Strich gezeichnet.</div><p class="muted">Getestet wird die Stifteingabe, nicht die Handschrifterkennung. Handballenerkennung hängt auch vom Gerät und Stift ab.</p></section>
+
+<section class="card lab" id="pointTest"><h2>C · Einen Punkt im Diagramm verschieben</h2><p>Ziehe den grünen Punkt an der senkrechten Achse nach oben oder unten. Er verändert den Anfangswert a. Den Wachstumsfaktor q veränderst du mit dem Regler.</p>
+<svg id="pointGraph" viewBox="0 0 520 300" role="group" aria-label="Veränderbarer Graph der Funktion f(x) gleich a mal q hoch x">
+<defs><clipPath id="plotClip"><rect x="55" y="25" width="440" height="230"/></clipPath></defs>
+<g id="pointGrid"></g><path id="pointCurve" clip-path="url(#plotClip)" fill="none" stroke="#1955aa" stroke-width="3"/>
+<circle id="movePoint" class="movable" cx="55" cy="140" r="14" fill="#176e63" stroke="white" stroke-width="3" tabindex="0" role="slider" aria-label="Anfangswert a; mit Pfeiltasten ändern" aria-valuemin="10" aria-valuemax="200" aria-valuenow="100" aria-orientation="vertical"/>
+</svg>
+<div class="fields"><div><label for="pointInitial">Anfangswert a (auch eintippbar)</label><input id="pointInitial" type="number" min="10" max="200" step="1" value="100"></div><div><label for="pointFactor">Faktor q: <output id="pointFactorLabel">1,05</output></label><input id="pointFactor" type="range" min="0.8" max="1.4" step="0.01" value="1.05"></div></div>
+<div id="pointFormula" class="formula" aria-live="polite">f(x) = 100 · 1,05ˣ</div><p class="muted">Der sichtbare Ausschnitt endet bei y = 200. Größere Funktionswerte liegen oberhalb des Diagramms. Mit Tastatur: Punkt fokussieren und Pfeil hoch/runter drücken.</p></section>
+
+<section class="card lab" id="choiceTest"><h2>D · Einfach- und Mehrfachauswahl</h2><fieldset><legend>Welche Zahl ist der Wachstumsfaktor bei 5 % jährlichem Wachstum?</legend><label class="option"><input type="radio" name="factorChoice" value="0.05">0,05</label><label class="option"><input type="radio" name="factorChoice" value="1.05">1,05</label><label class="option"><input type="radio" name="factorChoice" value="5">5</label></fieldset>
+<fieldset><legend>Was gehört zu einer vollständigen Interpretation von N(6) ≈ 2.680? Wähle alle passenden Angaben.</legend><label class="option"><input type="checkbox" name="meaningChoice" value="time">Sechs Jahre nach Beginn</label><label class="option"><input type="checkbox" name="meaningChoice" value="population">Ungefähr 2.680 Einwohnerinnen und Einwohner insgesamt</label><label class="option"><input type="checkbox" name="meaningChoice" value="increase">2.680 neu hinzugekommene Personen</label></fieldset>
+<button id="checkChoices" type="button">Auswahl prüfen</button><div id="choiceFeedback" class="feedback" role="status"></div></section>
+
+<section class="card lab" id="orderTest"><h2>E · Schritte in eine Reihenfolge bringen</h2><p>Bringe die vorgegebenen Schritte eines vereinfachten Modellierungsablaufs mit den Pfeiltasten auf den Schaltflächen in die passende Reihenfolge.</p><ol id="orderList" class="orderlist">
+<li data-step="3"><span>Das mathematische Ergebnis im Sachzusammenhang interpretieren.</span><button type="button" data-direction="-1" aria-label="Interpretieren nach oben">↑</button><button type="button" data-direction="1" aria-label="Interpretieren nach unten">↓</button></li>
+<li data-step="1"><span>Aus der vereinfachten Situation ein mathematisches Modell aufstellen.</span><button type="button" data-direction="-1" aria-label="Modell aufstellen nach oben">↑</button><button type="button" data-direction="1" aria-label="Modell aufstellen nach unten">↓</button></li>
+<li data-step="2"><span>Mit dem mathematischen Modell rechnen.</span><button type="button" data-direction="-1" aria-label="Rechnen nach oben">↑</button><button type="button" data-direction="1" aria-label="Rechnen nach unten">↓</button></li></ol><button id="checkOrder" type="button">Reihenfolge prüfen</button><div id="orderFeedback" class="feedback" role="status"></div></section>
+
+<section class="card lab" id="gapTest"><h2>F · Lückentext und Bildschirmtastatur</h2><p>Eine andere Stadt hat zu Beginn 1.500 Einwohner. Die Einwohnerzahl nimmt jährlich um 3 % ab.</p><div class="fields"><div><label for="gapInitial">Anfangswert</label><input id="gapInitial" type="text" inputmode="numeric" placeholder="Ohne Tausendertrennzeichen"></div><div><label for="gapFactor">Veränderungsfaktor</label><input id="gapFactor" type="text" inputmode="decimal" placeholder="Komma oder Punkt möglich"></div></div><button id="checkGap" type="button">Lücken prüfen</button><div id="gapFeedback" class="feedback" role="status"></div></section>
+
+<section class="card lab" id="testChecklist"><h2>Was hat auf diesem Gerät funktioniert?</h2><p>Hake die getesteten Funktionen ab. Ein Häkchen bestätigt nur deinen eigenen Test auf diesem Gerät.</p><div class="testcheck" id="checklist"></div><label for="testNotes">Auffälligkeiten beim Test</label><textarea id="testNotes" placeholder="Zum Beispiel: Stift funktioniert, Download öffnet ein neues Fenster … Bitte keine Namen eingeben."></textarea><button id="saveTest" type="button">Testprotokoll herunterladen</button><p class="muted">Das Protokoll und die Zeichnung werden nur auf Wunsch auf deinem Gerät gespeichert. Es gibt keine automatische Übermittlung und keine dauerhafte Speicherung der Eingaben in dieser Anwendung.</p></section>
+<footer>Paul Rademacher · Unterrichtsbeispiel und Interaktionstest · Version 2<br>Die Antworten und Rückmeldungen dienen dem Üben. Für eine Prä-Post-Erhebung werden gesonderte Aufgaben ohne diese Hilfen benötigt.</footer>
 </main>
 <script>
 'use strict';
@@ -153,6 +203,141 @@ $('download').addEventListener('click',()=>{
   document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
 });
 render();
+</script>
+<script>
+'use strict';
+// Alle neuen Interaktionen arbeiten lokal, ohne externe Bibliotheken.
+function saveLocal(text,name,type='text/plain;charset=utf-8'){
+  const blob=typeof text==='string'?new Blob(['\ufeff'+text],{type}):text;
+  const url=URL.createObjectURL(blob),link=document.createElement('a');
+  link.href=url;link.download=name;document.body.appendChild(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),4000);
+}
+let animation=null;
+function stopAnimation(){clearInterval(animation);animation=null;$('animate').textContent='Zeitablauf starten';$('animate').setAttribute('aria-pressed','false');}
+$('animate').addEventListener('click',()=>{
+  if(animation){stopAnimation();return;}
+  if(Number($('year').value)>=8){$('year').value=0;render();}
+  $('animate').textContent='Zeitablauf anhalten';$('animate').setAttribute('aria-pressed','true');
+  animation=setInterval(()=>{$('year').value=Number($('year').value)+1;render();if(Number($('year').value)>=8)stopAnimation();},900);
+});
+$('year').addEventListener('input',stopAnimation);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAnimation();});
+
+// Pointer Events ermöglichen Ziehen mit Maus, Touch und Stift.
+const tiles=[...document.querySelectorAll('.tile')];let selectedTile=null,drag=null,lastDrag=-1000;
+function selectTile(tile){selectedTile=tile;tiles.forEach(x=>x.setAttribute('aria-pressed',String(x===tile)));}
+function placeTile(tile,zone){zone.appendChild(tile);selectTile(null);$('assignmentFeedback').textContent='Karte zugeordnet. Du kannst sie weiterhin umsortieren.';}
+function clearDrag(){if(drag?.ghost)drag.ghost.remove();document.querySelectorAll('.zone').forEach(x=>x.classList.remove('over'));drag=null;}
+tiles.forEach(tile=>{
+  tile.addEventListener('click',()=>{if(performance.now()-lastDrag<450)return;selectTile(selectedTile===tile?null:tile);});
+  tile.addEventListener('pointerdown',e=>{
+    if(!e.isPrimary||e.button!==0)return;
+    drag={tile,id:e.pointerId,x:e.clientX,y:e.clientY,moved:false};tile.setPointerCapture(e.pointerId);
+  });
+  tile.addEventListener('pointermove',e=>{
+    if(!drag||drag.id!==e.pointerId)return;
+    if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>8&&!drag.moved){
+      drag.moved=true;drag.ghost=tile.cloneNode(true);drag.ghost.classList.add('ghost');drag.ghost.removeAttribute('id');drag.ghost.setAttribute('aria-hidden','true');document.body.appendChild(drag.ghost);
+    }
+    if(drag.moved){
+      drag.ghost.style.left=(e.clientX+10)+'px';drag.ghost.style.top=(e.clientY+10)+'px';
+      const zone=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-zone]');
+      document.querySelectorAll('.zone').forEach(x=>x.classList.toggle('over',x===zone));
+    }
+  });
+  tile.addEventListener('pointerup',e=>{
+    if(!drag||drag.id!==e.pointerId)return;
+    const active=drag;
+    if(tile.hasPointerCapture(e.pointerId))tile.releasePointerCapture(e.pointerId);
+    if(active.moved){lastDrag=performance.now();const zone=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-zone]');if(zone)placeTile(tile,zone);else selectTile(tile);}
+    clearDrag();
+  });
+  tile.addEventListener('pointercancel',clearDrag);
+});
+document.querySelectorAll('.target').forEach(button=>button.addEventListener('click',()=>{
+  if(selectedTile)placeTile(selectedTile,button.closest('[data-zone]'));
+  else $('assignmentFeedback').textContent='Wähle zuerst eine Karte aus.';
+}));
+$('checkAssignment').addEventListener('click',()=>{
+  const placed=tiles.filter(t=>t.closest('[data-zone]'));
+  const correct=placed.filter(t=>t.closest('[data-zone]').dataset.zone===t.dataset.kind).length;
+  $('assignmentFeedback').textContent=placed.length<4?`Du hast ${placed.length} von 4 Karten zugeordnet. Davon passen ${correct}.`:`${correct} von 4 Karten sind richtig zugeordnet.`;
+});
+$('resetAssignment').addEventListener('click',()=>{clearDrag();tiles.forEach(t=>$('cards').appendChild(t));selectTile(null);$('assignmentFeedback').textContent='Alle Karten liegen wieder in der Ablage.';});
+
+// Striche werden in relativen Koordinaten erhalten, auch beim Drehen des Geräts.
+const drawing=$('drawing'),ctx=drawing.getContext('2d');const strokes=[];let activeStroke=null,drawPointer=null;
+function paintDrawing(){
+  const width=drawing.clientWidth,height=drawing.clientHeight,dpr=Math.min(window.devicePixelRatio||1,3);
+  drawing.width=Math.round(width*dpr);drawing.height=Math.round(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.fillStyle='white';ctx.fillRect(0,0,width,height);ctx.strokeStyle='#e2eaf0';ctx.lineWidth=1;
+  for(let x=0;x<width;x+=25){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,height);ctx.stroke();}
+  for(let y=0;y<height;y+=25){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(width,y);ctx.stroke();}
+  for(const s of strokes){
+    ctx.strokeStyle=s.color;ctx.fillStyle=s.color;ctx.lineWidth=s.width;ctx.lineCap='round';ctx.lineJoin='round';
+    if(s.points.length===1){ctx.beginPath();ctx.arc(s.points[0].x*width,s.points[0].y*height,s.width/2,0,Math.PI*2);ctx.fill();}
+    else{ctx.beginPath();s.points.forEach((p,i)=>{if(i===0)ctx.moveTo(p.x*width,p.y*height);else ctx.lineTo(p.x*width,p.y*height);});ctx.stroke();}
+  }
+}
+function drawingPoint(e){const r=drawing.getBoundingClientRect();return{x:Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y:Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))};}
+drawing.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||drawPointer!==null||e.button!==0)return;e.preventDefault();drawPointer=e.pointerId;
+  drawing.setPointerCapture(e.pointerId);activeStroke={color:$('penColor').value,width:Number($('penWidth').value),points:[drawingPoint(e)]};strokes.push(activeStroke);paintDrawing();
+});
+drawing.addEventListener('pointermove',e=>{if(e.pointerId!==drawPointer||!activeStroke)return;e.preventDefault();activeStroke.points.push(drawingPoint(e));paintDrawing();});
+function endStroke(e){if(e.pointerId!==drawPointer)return;if(drawing.hasPointerCapture(e.pointerId))drawing.releasePointerCapture(e.pointerId);drawPointer=null;activeStroke=null;$('drawingStatus').textContent=`${strokes.length} Strich(e) gezeichnet.`;}
+drawing.addEventListener('pointerup',endStroke);drawing.addEventListener('pointercancel',endStroke);
+$('undoDrawing').addEventListener('click',()=>{strokes.pop();paintDrawing();$('drawingStatus').textContent=`${strokes.length} Strich(e) vorhanden.`;});
+$('clearDrawing').addEventListener('click',()=>{strokes.length=0;paintDrawing();$('drawingStatus').textContent='Zeichenfeld gelöscht.';});
+$('saveDrawing').addEventListener('click',()=>drawing.toBlob(blob=>{if(blob)saveLocal(blob,'Meine_Zeichnung.png','image/png');else $('drawingStatus').textContent='Der Bildexport ist fehlgeschlagen.';},'image/png'));
+if('ResizeObserver'in window)new ResizeObserver(paintDrawing).observe(drawing);else window.addEventListener('resize',paintDrawing);
+paintDrawing();
+
+const point=$('movePoint'),pointSVG=$('pointGraph');let graphA=100,pointPointer=null;
+for(let y=0;y<=200;y+=50){
+  const line=document.createElementNS(svgNS,'line');line.setAttribute('x1','55');line.setAttribute('x2','495');line.setAttribute('y1',255-y*1.15);line.setAttribute('y2',255-y*1.15);line.setAttribute('stroke','#d6e0e8');$('pointGrid').appendChild(line);
+  const text=document.createElementNS(svgNS,'text');text.setAttribute('x','30');text.setAttribute('y',259-y*1.15);text.setAttribute('text-anchor','end');text.setAttribute('font-size','12');text.textContent=y;$('pointGrid').appendChild(text);
+}
+for(let x=0;x<=8;x++){
+  const text=document.createElementNS(svgNS,'text');text.setAttribute('x',55+x*55);text.setAttribute('y','278');text.setAttribute('text-anchor','middle');text.setAttribute('font-size','12');text.textContent=x;$('pointGrid').appendChild(text);
+}
+function renderPoint(){
+  const q=Number($('pointFactor').value);$('pointInitial').value=graphA;point.setAttribute('cy',255-graphA*1.15);point.setAttribute('aria-valuenow',graphA);
+  const qText=q.toFixed(2).replace('.',',');$('pointFactorLabel').textContent=qText;$('pointFormula').textContent=`f(x) = ${graphA} · ${qText}ˣ`;
+  let d='';for(let i=0;i<=160;i++){const x=i/20,y=graphA*Math.pow(q,x);d+=(i===0?'M':'L')+(55+x*55)+','+(255-y*1.15)+' ';}$('pointCurve').setAttribute('d',d);
+}
+function dragPoint(e){const p=pointSVG.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const loc=p.matrixTransform(pointSVG.getScreenCTM().inverse());graphA=Math.max(10,Math.min(200,Math.round((255-loc.y)/1.15)));renderPoint();}
+point.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0)return;e.preventDefault();pointPointer=e.pointerId;point.setPointerCapture(e.pointerId);dragPoint(e);});
+point.addEventListener('pointermove',e=>{if(pointPointer===e.pointerId){e.preventDefault();dragPoint(e);}});
+function endPoint(e){if(e.pointerId===pointPointer){if(point.hasPointerCapture(e.pointerId))point.releasePointerCapture(e.pointerId);pointPointer=null;}}
+point.addEventListener('pointerup',endPoint);point.addEventListener('pointercancel',endPoint);
+point.addEventListener('keydown',e=>{let next=graphA;if(e.key==='ArrowUp'||e.key==='ArrowRight')next++;else if(e.key==='ArrowDown'||e.key==='ArrowLeft')next--;else if(e.key==='Home')next=10;else if(e.key==='End')next=200;else return;e.preventDefault();graphA=Math.max(10,Math.min(200,next));renderPoint();});
+$('pointInitial').addEventListener('change',()=>{const v=$('pointInitial').valueAsNumber;if(Number.isFinite(v))graphA=Math.max(10,Math.min(200,Math.round(v)));renderPoint();});
+$('pointFactor').addEventListener('input',renderPoint);renderPoint();
+
+$('checkChoices').addEventListener('click',()=>{
+  const radio=document.querySelector('[name=factorChoice]:checked');const checked=[...document.querySelectorAll('[name=meaningChoice]:checked')].map(x=>x.value);
+  const first=radio?.value==='1.05',second=checked.length===2&&checked.includes('time')&&checked.includes('population');
+  $('choiceFeedback').textContent=(radio?(first?'Der Wachstumsfaktor stimmt. ':'Der Wachstumsfaktor stimmt noch nicht. '):'Wähle einen Wachstumsfaktor. ')+(second?'Die Mehrfachauswahl stimmt ebenfalls.':'Bei der Interpretation gehören der Zeitpunkt und die gesamte Einwohnerzahl dazu.');
+});
+$('orderList').addEventListener('click',e=>{
+  const button=e.target.closest('[data-direction]');if(!button)return;const item=button.closest('li');const up=button.dataset.direction==='-1';
+  if(up&&item.previousElementSibling)item.parentNode.insertBefore(item,item.previousElementSibling);
+  else if(!up&&item.nextElementSibling)item.parentNode.insertBefore(item.nextElementSibling,item);
+  button.focus();
+});
+$('checkOrder').addEventListener('click',()=>{$('orderFeedback').textContent=[...$('orderList').children].map(x=>x.dataset.step).join('')==='123'?'Die Reihenfolge passt: Modell aufstellen, rechnen, interpretieren.':'Die Reihenfolge passt noch nicht. Was muss vor dem Rechnen bereits vorliegen?';});
+$('checkGap').addEventListener('click',()=>{
+  const rawA=$('gapInitial').value.trim(),rawQ=$('gapFactor').value.trim();const a=Number(rawA),q=Number(rawQ.replace(',','.'));
+  $('gapFeedback').textContent=!rawA||!rawQ?'Fülle zuerst beide Lücken.':a===1500&&Math.abs(q-.97)<.000001?'Richtig: Anfangswert 1.500 und Faktor 0,97.':'Prüfe den Anfangswert und beachte: Bei 3 % Abnahme bleiben jährlich 97 % übrig.';
+});
+const checks=['Seite öffnen und scrollen','Regler und Zeitablauf starten/anhalten','Karten durch Ziehen zuordnen','Karten durch Antippen zuordnen','Mit Finger oder Stift zeichnen','Striche rückgängig machen und löschen','Zeichnung als PNG herunterladen','Punkt im Diagramm verschieben','Einfach- und Mehrfachauswahl bedienen','Reihenfolge verändern','Zahlen und Text über Bildschirmtastatur eingeben','Hilfen aufklappen','Antworten oder Testprotokoll herunterladen'];
+checks.forEach((text,i)=>{const label=document.createElement('label'),input=document.createElement('input');input.type='checkbox';input.id='tested'+i;label.appendChild(input);label.append(' '+text);$('checklist').appendChild(label);});
+$('saveTest').addEventListener('click',()=>{
+  const lines=checks.map((text,i)=>( $('tested'+i).checked?'[getestet] ':'[offen] ')+text);
+  saveLocal('Interaktionstest – eigene Rückmeldung\n\n'+lines.join('\n')+'\n\nNotizen:\n'+$('testNotes').value,'Interaktionstest.txt');
+});
 </script>
 </body>
 </html>
